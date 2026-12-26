@@ -3,6 +3,9 @@
    ========================================================================== */
 
 (() => {
+  // Replace with the store's actual WhatsApp number (country code + number, no + or spaces)
+  const WHATSAPP_NUMBER = "2010XXXXXXXX";
+
   const COLOR_DATA = {
     ivory: {
       name: "عاجي",
@@ -319,9 +322,33 @@
       confirmSummaryList.appendChild(li);
     });
 
+    const whatsappFallbackBtn = document.getElementById("whatsappFallbackBtn");
+    const phoneDisplay = phoneInput.value.trim();
+    const messageLines = [
+      "مرحباً ميزان، أرغب في تأكيد طلبي:",
+      `رقم الطلب: ${ref}`,
+      "المنتج: معطف ميزان المنسدل",
+      `الاسم: ${nameVal}`,
+      `الهاتف: ${phoneDisplay}`,
+      `المدينة: ${finalCity}`,
+      `اللون: ${colorName}`,
+      `المقاس: ${state.size}`,
+      "الإجمالي: 890 ر.س (شامل الشحن)"
+    ];
+    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+      messageLines.join("\n")
+    )}`;
+
+    if (whatsappFallbackBtn) {
+      whatsappFallbackBtn.href = whatsappUrl;
+    }
+
     orderForm.style.display = "none";
     orderConfirmation.classList.add("visible");
     orderConfirmation.scrollIntoView({ behavior: "smooth", block: "center" });
+
+    // Open WhatsApp automatically with the pre-filled order details
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
   });
 
   // Copy reference code

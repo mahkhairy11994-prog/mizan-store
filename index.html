@@ -630,7 +630,7 @@
                 </button>
               </div>
               <p class="form-privacy">
-                بياناتكِ محفوظة بسرية تامة وتُستخدم لتأكيد الطلب والتوصيل فقط.
+                عند الضغط على تأكيد الطلب تُفتح محادثة واتساب تلقائياً ببيانات طلبكِ لإرسالها مباشرة.
               </p>
             </form>
 
@@ -641,9 +641,9 @@
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
               </div>
-              <h3 class="confirm-title">تم استلام طلبكِ بنجاح</h3>
+              <h3 class="confirm-title">تم تجهيز طلبكِ بنجاح</h3>
               <p class="confirm-sub">
-                شكراً لاختياركِ ميزان. سيتواصل معكِ فريقنا قريباً لتأكيد التوصيل.
+                شكراً لاختياركِ ميزان. تم فتح واتساب لإرسال تفاصيل طلبكِ تلقائياً، وإذا لم يُفتح اضغطي الزر بالأسفل.
               </p>
 
               <div class="order-ref-box">
@@ -654,9 +654,20 @@
 
               <ul class="confirm-summary-list" id="confirmSummaryList"></ul>
 
-              <button type="button" class="btn btn-primary" id="newOrderBtn">
-                تقديم طلب جديد
-              </button>
+              <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;">
+                <a
+                  href="#"
+                  id="whatsappFallbackBtn"
+                  class="btn btn-gold"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  إرسال الطلب عبر واتساب
+                </a>
+                <button type="button" class="btn btn-outline" id="newOrderBtn">
+                  تقديم طلب جديد
+                </button>
+              </div>
             </div>
           </div>
         </div>
