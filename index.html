@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ميزان | معطف ميزان المنسدل — أزياء نسائية راقية</title>
+  <meta
+    name="description"
+    content="ميزان علامة أزياء نسائية معاصرة تجمع بين الاتزان والنعومة. اكتشفي معطف ميزان المنسدل بخامة الكريب الصوفي الممزوج بالحرير بألوان عاجي وبيج رملي وكحلي ليلي."
+  />
+
+  <!-- Google Fonts: Amiri (Editorial Arabic Serif) & IBM Plex Sans Arabic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#product" class="brand-mark" aria-label="ميزان — الرئيسية">
+        <svg class="brand-logo-svg" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M16 5V25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          <path d="M7 10H25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          <path d="M12 25H20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          <path d="M7 10L4.5 17C5.8 18.2 8.2 18.2 9.5 17L7 10Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" />
+          <path d="M25 10L22.5 17C23.8 18.2 26.2 18.2 27.5 17L25 10Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" />
+          <circle cx="16" cy="5" r="1.6" fill="currentColor" />
+        </svg>
+        <span class="brand-word">ميزان</span>
+        <span class="brand-tagline-mini">اتزان التفاصيل</span>
+      </a>
+
+      <nav aria-label="التنقل الرئيسي">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#product">القطعة</a></li>
+          <li><a href="#collection">الألوان</a></li>
+          <li><a href="#fabric">تفاصيل الخامة</a></li>
+          <li><a href="#sizes">جدول المقاسات</a></li>
+          <li><a href="#order">اطلبي الآن</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#order" class="btn btn-primary btn-sm">احجزي قطعتك</a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="فتح القائمة"
+          aria-expanded="false"
+          aria-controls="navLinks"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero & Interactive Product Showcase -->
+    <section class="hero-section" id="product">
+      <div class="container">
+        <div class="product-showcase">
+          <!-- Gallery Column -->
+          <div class="product-gallery">
+            <div class="main-image-frame">
+              <img
+                id="mainProductImg"
+                class="main-product-img"
+                src="assets/mizan-ivory.jpg"
+                alt="معطف ميزان المنسدل باللون العاجي"
+                width="900"
+                height="1200"
+              />
+              <div class="image-caption-bar">
+                <span class="caption-color">
+                  <span class="caption-dot" id="captionDot"></span>
+                  <span id="captionColorName">عاجي</span>
+                </span>
+                <span class="caption-meta">كريب صوفي ممزوج بالحرير</span>
+              </div>
+            </div>
+
+            <div class="thumb-strip" role="group" aria-label="معاينة الألوان">
+              <button
+                type="button"
+                class="thumb-btn active"
+                data-color="ivory"
+                aria-label="عرض اللون العاجي"
+              >
+                <img src="assets/mizan-ivory.jpg" alt="لون عاجي" />
+                <span class="thumb-label">عاجي</span>
+              </button>
+              <button
+                type="button"
+                class="thumb-btn"
+                data-color="beige"
+                aria-label="عرض اللون البيج الرملي"
+              >
+                <img src="assets/mizan-beige.jpg" alt="لون بيج رملي" />
+                <span class="thumb-label">بيج رملي</span>
+              </button>
+              <button
+                type="button"
+                class="thumb-btn"
+                data-color="navy"
+                aria-label="عرض اللون الكحلي الليلي"
+              >
+                <img src="assets/mizan-navy.jpg" alt="لون كحلي ليلي" />
+                <span class="thumb-label">كحلي ليلي</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Product Info Column -->
+          <div class="product-info">
+            <span class="eyebrow">إصدار ميزان الأساسي</span>
+            <h1 class="product-title">معطف ميزان المنسدل</h1>
+
+            <div class="product-code-row">
+              <div class="product-price">
+                <span class="price-amount">890</span>
+                <span class="price-currency">ر.س</span>
+              </div>
+              <span class="price-note">شامل الضريبة والشحن داخل المملكة</span>
+            </div>
+
+            <p class="product-description">
+              قصة معمارية أنيقة بأكتاف مصممة بعناية وخصر محدد بحزام قابل للتعديل،
+              تمنحكِ حضوراً هادئاً ومتوازناً من الصباح وحتى المناسبات المسائية.
+              تزيّنها أزرار ذهبية مطفية تضيف لمسة فخامة ناعمة دون مبالغة.
+            </p>
+
+            <!-- Color Switcher -->
+            <div class="control-group">
+              <div class="control-header">
+                <span class="control-label">
+                  اللون المختار:
+                  <span class="control-value" id="selectedColorLabel">عاجي</span>
+                </span>
+              </div>
+              <div class="color-swatches" role="radiogroup" aria-label="اختيار اللون">
+                <button
+                  type="button"
+                  class="swatch-btn active"
+                  data-color="ivory"
+                  role="radio"
+                  aria-checked="true"
+                >
+                  <span class="swatch-circle" style="background-color: #f5f0e6;"></span>
+                  <span>عاجي</span>
+                </button>
+                <button
+                  type="button"
+                  class="swatch-btn"
+                  data-color="beige"
+                  role="radio"
+                  aria-checked="false"
+                >
+                  <span class="swatch-circle" style="background-color: #d8c8b0;"></span>
+                  <span>بيج رملي</span>
+                </button>
+                <button
+                  type="button"
+                  class="swatch-btn"
+                  data-color="navy"
+                  role="radio"
+                  aria-checked="false"
+                >
+                  <span class="swatch-circle" style="background-color: #172940;"></span>
+                  <span>كحلي ليلي</span>
+                </button>
+              </div>
+              <p class="color-note" id="colorNote">
+                درجة عاجية دافئة تعكس صفاء الإطلالة وتنسجم بسهولة مع الإكسسوارات الذهبية.
+              </p>
+            </div>
+
+            <!-- Size Selector -->
+            <div class="control-group">
+              <div class="control-header">
+                <span class="control-label">
+                  المقاس:
+                  <span class="control-value" id="selectedSizeLabel">M</span>
+                </span>
+                <a href="#sizes" class="control-link">جدول المقاسات</a>
+              </div>
+              <div class="size-options" role="radiogroup" aria-label="اختيار المقاس">
+                <button type="button" class="size-btn" data-size="S" role="radio" aria-checked="false">S</button>
+                <button type="button" class="size-btn active" data-size="M" role="radio" aria-checked="true">M</button>
+                <button type="button" class="size-btn" data-size="L" role="radio" aria-checked="false">L</button>
+                <button type="button" class="size-btn" data-size="XL" role="radio" aria-checked="false">XL</button>
+              </div>
+            </div>
+
+            <!-- Primary CTA -->
+            <div class="product-cta-row">
+              <a href="#order" class="btn btn-primary" id="heroOrderBtn">
+                اطلبي القطعة الآن — 890 ر.س
+              </a>
+              <a href="#fabric" class="btn btn-outline">تفاصيل الخامة</a>
+            </div>
+
+            <!-- Service Strip -->
+            <div class="service-strip">
+              <div class="service-item">
+                <strong>شحن مجاني وسريع</strong>
+                <span>خلال 2 إلى 4 أيام عمل</span>
+              </div>
+              <div class="service-item">
+                <strong>استبدال مرن</strong>
+                <span>خلال 14 يوماً من الاستلام</span>
+              </div>
+              <div class="service-item">
+                <strong>تغليف فاخر</strong>
+                <span>صندوق ميزان القماشي للإهداء</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Color Palette Comparison Trio -->
+    <section class="trio-section reveal" id="collection">
+      <div class="container">
+        <div class="trio-header">
+          <div>
+            <span class="eyebrow">لوحة الألوان</span>
+            <h2 class="section-heading">ثلاث درجات مدروسة لخزانتكِ</h2>
+          </div>
+          <p class="section-subtitle">
+            اختاري اللون الذي يعبّر عن حضوركِ — اضغطي على أي إطلالة لتحديدها مباشرة في العرض ونموذج الطلب.
+          </p>
+        </div>
+
+        <div class="trio-grid">
+          <button type="button" class="trio-card active" data-color="ivory">
+            <div class="trio-img-wrap">
+              <img src="assets/mizan-ivory.jpg" alt="معطف ميزان باللون العاجي" loading="lazy" />
+            </div>
+            <div class="trio-body">
+              <span class="trio-title">
+                <span class="swatch-circle" style="background-color: #f5f0e6; width: 14px; height: 14px;"></span>
+                عاجي
+              </span>
+              <span class="trio-action">اختاري اللون</span>
+            </div>
+          </button>
+
+          <button type="button" class="trio-card" data-color="beige">
+            <div class="trio-img-wrap">
+              <img src="assets/mizan-beige.jpg" alt="معطف ميزان باللون البيج الرملي" loading="lazy" />
+            </div>
+            <div class="trio-body">
+              <span class="trio-title">
+                <span class="swatch-circle" style="background-color: #d8c8b0; width: 14px; height: 14px;"></span>
+                بيج رملي
+              </span>
+              <span class="trio-action">اختاري اللون</span>
+            </div>
+          </button>
+
+          <button type="button" class="trio-card" data-color="navy">
+            <div class="trio-img-wrap">
+              <img src="assets/mizan-navy.jpg" alt="معطف ميزان باللون الكحلي الليلي" loading="lazy" />
+            </div>
+            <div class="trio-body">
+              <span class="trio-title">
+                <span class="swatch-circle" style="background-color: #172940; width: 14px; height: 14px;"></span>
+                كحلي ليلي
+              </span>
+              <span class="trio-action">اختاري اللون</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fabric & Craftsmanship Details -->
+    <section class="fabric-section reveal" id="fabric">
+      <div class="container">
+        <div class="fabric-layout">
+          <div class="fabric-media">
+            <div class="fabric-img-frame">
+              <img
+                src="assets/mizan-fabric.jpg"
+                alt="صورة مقربة لخامة الكريب الصوفي الممزوج بالحرير مع زر ذهبي مطفي"
+                loading="lazy"
+              />
+            </div>
+            <div class="fabric-caption">
+              <span>تصوير مقرب لنسيج القطعة والزر الذهبي المصقول</span>
+              <span>حياكة يدوية دقيقة</span>
+            </div>
+          </div>
+
+          <div class="fabric-content">
+            <span class="eyebrow">تفاصيل الخامة</span>
+            <h2 class="section-heading">نسيج يجمع بين الوقار والانسيابية</h2>
+            <p class="section-subtitle">
+              اخترنا مزيجاً فاخراً من الصوف الخفيف والفيسكوز والحرير الطبيعي،
+              بملمس مطفي هادئ ومقاوم للتجعد، لتبقى القطعة متماسكة طوال اليوم.
+            </p>
+
+            <div class="composition-bar">
+              <div class="composition-title">تكوين القماش</div>
+              <div class="bar-track" aria-hidden="true">
+                <div class="bar-wool"></div>
+                <div class="bar-viscose"></div>
+                <div class="bar-silk"></div>
+              </div>
+              <div class="bar-legend">
+                <span class="legend-item">
+                  <span class="legend-swatch" style="background: var(--navy);"></span>
+                  58% صوف مرينو خفيف
+                </span>
+                <span class="legend-item">
+                  <span class="legend-swatch" style="background: var(--sand);"></span>
+                  30% فيسكوز ناعم
+                </span>
+                <span class="legend-item">
+                  <span class="legend-swatch" style="background: var(--gold);"></span>
+                  12% حرير طبيعي
+                </span>
+              </div>
+            </div>
+
+            <div class="fabric-specs">
+              <div class="spec-item">
+                <div class="spec-label">الوزن والكثافة</div>
+                <div class="spec-value">260 جم / م²</div>
+                <p class="spec-desc">متوسط الوزن ومناسب للمواسم المعتدلة والمكاتب المكيّفة، لا يشفّ إطلاقاً.</p>
+              </div>
+              <div class="spec-item">
+                <div class="spec-label">التبطين الداخلي</div>
+                <div class="spec-value">بطانة ساتان ناعمة</div>
+                <p class="spec-desc">بطانة كاملة مسامية بلون مطابق للقطعة لسهولة الارتداء وحرية الحركة.</p>
+              </div>
+              <div class="spec-item">
+                <div class="spec-label">الأزرار والتشطيب</div>
+                <div class="spec-value">ذهبي مطفي مقاوم للبهتان</div>
+                <p class="spec-desc">أزرار معدنية مصقولة مع غرز تثبيت يدوية وحزام بإبزيم مطابق.</p>
+              </div>
+              <div class="spec-item">
+                <div class="spec-label">العناية بالقطعة</div>
+                <div class="spec-value">تنظيف جاف لطيف</div>
+                <p class="spec-desc">يُحفظ على شماعة عريضة، ويمكن كيه بالبخار الخفيف من الجهة الداخلية.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Size Chart (S, M, L, XL) -->
+    <section class="sizes-section reveal" id="sizes">
+      <div class="container">
+        <div class="sizes-header">
+          <div>
+            <span class="eyebrow">جدول المقاسات</span>
+            <h2 class="section-heading">دليل المقاسات الدقيقة</h2>
+            <p class="section-subtitle">
+              اضغطي على صف المقاس المناسب لتحديده تلقائياً في نموذج الطلب.
+              القياسات تمثل مقاس الجسم الفعلي بالسنتيمتر أو الإنش.
+            </p>
+          </div>
+          <div class="unit-toggle" role="group" aria-label="وحدة القياس">
+            <button type="button" class="unit-btn active" data-unit="cm">سم (cm)</button>
+            <button type="button" class="unit-btn" data-unit="in">إنش (in)</button>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <div class="table-scroll">
+            <table class="size-table" id="sizeTable">
+              <thead>
+                <tr>
+                  <th>المقاس</th>
+                  <th>محيط الصدر (<span class="unit-label">سم</span>)</th>
+                  <th>محيط الخصر (<span class="unit-label">سم</span>)</th>
+                  <th>محيط الأرداف (<span class="unit-label">سم</span>)</th>
+                  <th>طول القطعة (<span class="unit-label">سم</span>)</th>
+                  <th>طول الكم (<span class="unit-label">سم</span>)</th>
+                  <th>اختيار</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-size="S">
+                  <td><span class="size-badge">S</span></td>
+                  <td data-cm="88–92">88–92</td>
+                  <td data-cm="70–74">70–74</td>
+                  <td data-cm="96–100">96–100</td>
+                  <td data-cm="128">128</td>
+                  <td data-cm="59">59</td>
+                  <td><button type="button" class="pick-size-btn">اختاري S</button></td>
+                </tr>
+                <tr data-size="M" class="selected-row">
+                  <td><span class="size-badge">M</span></td>
+                  <td data-cm="93–98">93–98</td>
+                  <td data-cm="75–80">75–80</td>
+                  <td data-cm="101–106">101–106</td>
+                  <td data-cm="131">131</td>
+                  <td data-cm="60">60</td>
+                  <td><button type="button" class="pick-size-btn">محدد ✓</button></td>
+                </tr>
+                <tr data-size="L">
+                  <td><span class="size-badge">L</span></td>
+                  <td data-cm="99–105">99–105</td>
+                  <td data-cm="81–87">81–87</td>
+                  <td data-cm="107–113">107–113</td>
+                  <td data-cm="134">134</td>
+                  <td data-cm="61">61</td>
+                  <td><button type="button" class="pick-size-btn">اختاري L</button></td>
+                </tr>
+                <tr data-size="XL">
+                  <td><span class="size-badge">XL</span></td>
+                  <td data-cm="106–113">106–113</td>
+                  <td data-cm="88–95">88–95</td>
+                  <td data-cm="114–121">114–121</td>
+                  <td data-cm="136">136</td>
+                  <td data-cm="62">62</td>
+                  <td><button type="button" class="pick-size-btn">اختاري XL</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="fit-guide-notes">
+          <div class="fit-note">
+            <strong>طبيعة القصة</strong>
+            <p>قصة مستقيمة منسدلة ومريحة عند الأكتاف والصدر، مع حزام يبرز الخصر حسب رغبتكِ.</p>
+          </div>
+          <div class="fit-note">
+            <strong>إذا كنتِ بين مقاسين</strong>
+            <p>ننصح باختيار المقاس الأكبر لإطلالة فضفاضة أكثر أناقة وراحة فوق الطبقات الداخلية.</p>
+          </div>
+          <div class="fit-note">
+            <strong>قياس العارضة</strong>
+            <p>طول العارضة 170 سم وترتدي مقاس M بطول يصل إلى ما فوق الكاحل.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Order Form Section -->
+    <section class="order-section reveal" id="order">
+      <div class="container">
+        <span class="eyebrow">الطلب المباشر</span>
+        <h2 class="section-heading">احجزي قطعتكِ الآن</h2>
+        <p class="section-subtitle">
+          أكملي البيانات التالية وسيتواصل معكِ فريق ميزان لتأكيد الطلب وموعد التوصيل.
+        </p>
+
+        <div class="order-layout">
+          <!-- Live Order Summary -->
+          <aside class="order-summary-card" aria-label="ملخص الطلب">
+            <div class="summary-product">
+              <img
+                id="summaryThumb"
+                class="summary-thumb"
+                src="assets/mizan-ivory.jpg"
+                alt="معطف ميزان المنسدل"
+              />
+              <div>
+                <h3 class="summary-name">معطف ميزان المنسدل</h3>
+                <p class="summary-sub">كريب صوفي ممزوج بالحرير</p>
+              </div>
+            </div>
+
+            <ul class="summary-details">
+              <li>
+                <span>اللون</span>
+                <strong>
+                  <span class="caption-dot" id="summaryColorDot"></span>
+                  <span id="summaryColorName">عاجي</span>
+                </strong>
+              </li>
+              <li>
+                <span>المقاس</span>
+                <strong id="summarySize">M</strong>
+              </li>
+              <li>
+                <span>الشحن داخل المملكة</span>
+                <strong style="color: var(--gold-light);">مجاني</strong>
+              </li>
+            </ul>
+
+            <div class="summary-total">
+              <span>الإجمالي شامل الضريبة</span>
+              <strong>890 ر.س</strong>
+            </div>
+
+            <p class="summary-note">
+              يمكنكِ الدفع عند الاستلام أو عبر التحويل البنكي بعد تواصل فريقنا معكِ لتأكيد الطلب.
+              نضمن لكِ استبدال المقاس مجاناً خلال 14 يوماً.
+            </p>
+          </aside>
+
+          <!-- Order Form Card -->
+          <div class="order-form-card">
+            <form id="orderForm" novalidate>
+              <div class="form-grid">
+                <!-- Full Name -->
+                <div class="form-field">
+                  <label for="customerName">الاسم الكامل <span class="req-star">*</span></label>
+                  <input
+                    type="text"
+                    id="customerName"
+                    name="customerName"
+                    class="form-input"
+                    placeholder="مثال: نورة العتيبي"
+                    autocomplete="name"
+                    required
+                  />
+                  <span class="field-error" id="nameError">يرجى إدخال الاسم الكامل (حرفين على الأقل).</span>
+                </div>
+
+                <!-- Mobile -->
+                <div class="form-field">
+                  <label for="customerPhone">رقم الموبايل <span class="req-star">*</span></label>
+                  <input
+                    type="tel"
+                    id="customerPhone"
+                    name="customerPhone"
+                    class="form-input form-input-ltr"
+                    placeholder="05X XXX XXXX"
+                    autocomplete="tel"
+                    required
+                  />
+                  <span class="field-error" id="phoneError">يرجى إدخال رقم موبايل صحيح (10 أرقام أو أكثر).</span>
+                </div>
+
+                <!-- City -->
+                <div class="form-field full-width">
+                  <label for="customerCity">المدينة <span class="req-star">*</span></label>
+                  <select id="customerCity" name="customerCity" class="form-select" required>
+                    <option value="">اختاري المدينة</option>
+                    <option value="الرياض">الرياض</option>
+                    <option value="جدة">جدة</option>
+                    <option value="الدمام">الدمام</option>
+                    <option value="مكة المكرمة">مكة المكرمة</option>
+                    <option value="المدينة المنورة">المدينة المنورة</option>
+                    <option value="الخبر">الخبر</option>
+                    <option value="الطائف">الطائف</option>
+                    <option value="أبها">أبها</option>
+                    <option value="تبوك">تبوك</option>
+                    <option value="بريدة">بريدة</option>
+                    <option value="أخرى">مدينة أخرى</option>
+                  </select>
+                  <span class="field-error" id="cityError">يرجى اختيار المدينة.</span>
+                </div>
+
+                <!-- Optional custom city -->
+                <div class="form-field full-width" id="otherCityWrap" style="display: none;">
+                  <label for="otherCityInput">اسم المدينة <span class="req-star">*</span></label>
+                  <input
+                    type="text"
+                    id="otherCityInput"
+                    class="form-input"
+                    placeholder="اكتبي اسم مدينتكِ"
+                  />
+                  <span class="field-error" id="otherCityError">يرجى كتابة اسم المدينة.</span>
+                </div>
+
+                <!-- Color -->
+                <div class="form-field full-width">
+                  <label>اللون <span class="req-star">*</span></label>
+                  <div class="form-swatch-group" id="formColorGroup">
+                    <label class="form-swatch-label active" data-color="ivory">
+                      <input type="radio" name="orderColor" value="ivory" checked />
+                      <span class="swatch-circle" style="background-color: #f5f0e6; width: 16px; height: 16px;"></span>
+                      <span>عاجي</span>
+                    </label>
+                    <label class="form-swatch-label" data-color="beige">
+                      <input type="radio" name="orderColor" value="beige" />
+                      <span class="swatch-circle" style="background-color: #d8c8b0; width: 16px; height: 16px;"></span>
+                      <span>بيج رملي</span>
+                    </label>
+                    <label class="form-swatch-label" data-color="navy">
+                      <input type="radio" name="orderColor" value="navy" />
+                      <span class="swatch-circle" style="background-color: #172940; width: 16px; height: 16px;"></span>
+                      <span>كحلي ليلي</span>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Size -->
+                <div class="form-field full-width">
+                  <label>المقاس <span class="req-star">*</span></label>
+                  <div class="form-size-group" id="formSizeGroup">
+                    <label class="form-size-label" data-size="S">
+                      <input type="radio" name="orderSize" value="S" />
+                      <span>S</span>
+                    </label>
+                    <label class="form-size-label active" data-size="M">
+                      <input type="radio" name="orderSize" value="M" checked />
+                      <span>M</span>
+                    </label>
+                    <label class="form-size-label" data-size="L">
+                      <input type="radio" name="orderSize" value="L" />
+                      <span>L</span>
+                    </label>
+                    <label class="form-size-label" data-size="XL">
+                      <input type="radio" name="orderSize" value="XL" />
+                      <span>XL</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="submit-wrap">
+                <button type="submit" class="btn btn-gold submit-btn">
+                  تأكيد الطلب — 890 ر.س
+                </button>
+              </div>
+              <p class="form-privacy">
+                بياناتكِ محفوظة بسرية تامة وتُستخدم لتأكيد الطلب والتوصيل فقط.
+              </p>
+            </form>
+
+            <!-- Confirmation View -->
+            <div class="order-confirmation" id="orderConfirmation" aria-live="polite">
+              <div class="confirm-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </div>
+              <h3 class="confirm-title">تم استلام طلبكِ بنجاح</h3>
+              <p class="confirm-sub">
+                شكراً لاختياركِ ميزان. سيتواصل معكِ فريقنا قريباً لتأكيد التوصيل.
+              </p>
+
+              <div class="order-ref-box">
+                <span>رقم الطلب:</span>
+                <span class="order-ref-code" id="orderRefCode">MZN-2026-0000</span>
+                <button type="button" class="copy-ref-btn" id="copyRefBtn">نسخ</button>
+              </div>
+
+              <ul class="confirm-summary-list" id="confirmSummaryList"></ul>
+
+              <button type="button" class="btn btn-primary" id="newOrderBtn">
+                تقديم طلب جديد
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <svg class="brand-logo-svg" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M16 5V25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            <path d="M7 10H25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            <path d="M12 25H20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            <path d="M7 10L4.5 17C5.8 18.2 8.2 18.2 9.5 17L7 10Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" />
+            <path d="M25 10L22.5 17C23.8 18.2 26.2 18.2 27.5 17L25 10Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" />
+            <circle cx="16" cy="5" r="1.6" fill="currentColor" />
+          </svg>
+          <span class="brand-word">ميزان</span>
+        </div>
+
+        <ul class="footer-links">
+          <li><a href="#product">القطعة</a></li>
+          <li><a href="#collection">الألوان</a></li>
+          <li><a href="#fabric">تفاصيل الخامة</a></li>
+          <li><a href="#sizes">جدول المقاسات</a></li>
+          <li><a href="#order">اطلبي الآن</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 ميزان — جميع الحقوق محفوظة</span>
+        <span>اتزان التفاصيل وأناقة الحضور</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
