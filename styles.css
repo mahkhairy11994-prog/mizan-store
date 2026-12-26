@@ -1374,16 +1374,16 @@ a {
 /* Payment Method Radio Cards */
 .form-payment-group {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
 }
 
 .payment-card {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 14px 16px;
+  gap: 10px;
+  padding: 13px 12px;
   border: 1.5px solid var(--border);
   border-radius: var(--radius-sm);
   background: var(--white);

@@ -6,19 +6,25 @@
   // Store WhatsApp number in international format (no + or leading zero)
   const WHATSAPP_NUMBER = "966564699187";
 
-  // Manual transfer payment details (update these placeholders with real account details)
+  // Payment methods config (update InstaPay / Vodafone Cash placeholders with real account details)
   const PAYMENT_METHODS = {
     instapay: {
       label: "إنستاباي (InstaPay)",
       fieldTitle: "عنوان الدفع",
       value: "@user instapay",
-      copyText: "نسخ العنوان"
+      copyText: "نسخ العنوان",
+      requiresTransfer: true
     },
     vodafone: {
       label: "فودافون كاش (Vodafone Cash)",
       fieldTitle: "رقم المحفظة",
       value: "0000055555",
-      copyText: "نسخ الرقم"
+      copyText: "نسخ الرقم",
+      requiresTransfer: true
+    },
+    cod: {
+      label: "الدفع عند الاستلام",
+      requiresTransfer: false
     }
   };
 
@@ -298,17 +304,21 @@
       if (input) input.checked = active;
     });
 
-    paymentFieldTitle.textContent = info.fieldTitle;
-    paymentAccountValue.textContent = info.value;
-    copyPaymentBtn.textContent = info.copyText;
-    copyPaymentBtn.classList.remove("copied");
+    paymentError.classList.remove("visible");
     if (copyResetTimer) {
       clearTimeout(copyResetTimer);
       copyResetTimer = null;
     }
 
-    paymentError.classList.remove("visible");
-    paymentDetailsBox.classList.add("is-open");
+    if (info.requiresTransfer) {
+      paymentFieldTitle.textContent = info.fieldTitle;
+      paymentAccountValue.textContent = info.value;
+      copyPaymentBtn.textContent = info.copyText;
+      copyPaymentBtn.classList.remove("copied");
+      paymentDetailsBox.classList.add("is-open");
+    } else {
+      paymentDetailsBox.classList.remove("is-open");
+    }
   }
 
   document.querySelectorAll("#formPaymentGroup .payment-card").forEach((card) => {
@@ -343,7 +353,7 @@
 
   copyPaymentBtn.addEventListener("click", () => {
     const info = PAYMENT_METHODS[state.payment];
-    if (!info) return;
+    if (!info || !info.requiresTransfer) return;
     copyTextToClipboard(info.value, () => {
       copyPaymentBtn.textContent = "تم النسخ ✓";
       copyPaymentBtn.classList.add("copied");
@@ -398,8 +408,29 @@
     orderRefCode.textContent = ref;
 
     const colorName = COLOR_DATA[state.color].name;
-    const paymentLabel = PAYMENT_METHODS[state.payment].label;
+    const paymentInfo = PAYMENT_METHODS[state.payment];
+    const paymentLabel = paymentInfo.label;
     const phoneDisplay = phoneInput.value.trim();
+
+    const confirmSub = document.getElementById("confirmSub");
+    const confirmReceiptReminder = document.getElementById("confirmReceiptReminder");
+    if (paymentInfo.requiresTransfer) {
+      if (confirmSub) {
+        confirmSub.textContent =
+          "شكراً لاختياركِ ميزان. تم فتح واتساب لإرسال تفاصيل طلبكِ تلقائياً، وإذا لم يُفتح اضغطي الزر بالأسفل.";
+      }
+      if (confirmReceiptReminder) {
+        confirmReceiptReminder.style.display = "block";
+      }
+    } else {
+      if (confirmSub) {
+        confirmSub.textContent =
+          "شكراً لاختياركِ ميزان. تم فتح واتساب لإرسال تفاصيل طلبكِ وتأكيد موعد التوصيل (الدفع عند الاستلام).";
+      }
+      if (confirmReceiptReminder) {
+        confirmReceiptReminder.style.display = "none";
+      }
+    }
 
     confirmSummaryList.innerHTML = "";
     const rows = [
@@ -437,10 +468,11 @@
       `اللون: ${colorName}`,
       `المقاس: ${state.size}`,
       `طريقة الدفع: ${paymentLabel}`,
-      "الإجمالي: 890 ر.س (شامل الشحن)",
-      "",
-      "(مرفق صورة إيصال التحويل لتأكيد الطلب)"
+      "الإجمالي: 890 ر.س (شامل الشحن)"
     ];
+    if (paymentInfo.requiresTransfer) {
+      messageLines.push("", "(مرفق صورة إيصال التحويل لتأكيد الطلب)");
+    }
     const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
       messageLines.join("\n")
     )}`;

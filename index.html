@@ -507,7 +507,7 @@
             </div>
 
             <p class="summary-note">
-              يتم تأكيد الحجز عبر التحويل اليدوي (إنستاباي أو فودافون كاش) وإرفاق صورة الإيصال في واتساب.
+              يمكنكِ الدفع عبر إنستاباي أو فودافون كاش (مع إرفاق صورة الإيصال في واتساب)، أو اختيار الدفع عند الاستلام.
               نضمن لكِ استبدال المقاس مجاناً خلال 14 يوماً.
             </p>
           </aside>
@@ -643,8 +643,16 @@
                         <span class="payment-card-sub">تحويل عبر المحفظة الإلكترونية</span>
                       </span>
                     </label>
+                    <label class="payment-card" data-payment="cod">
+                      <input type="radio" name="paymentMethod" value="cod" />
+                      <span class="payment-radio-dot" aria-hidden="true"></span>
+                      <span class="payment-card-text">
+                        <span class="payment-card-title">الدفع عند الاستلام</span>
+                        <span class="payment-card-sub">نقداً عند استلام الطلب</span>
+                      </span>
+                    </label>
                   </div>
-                  <span class="field-error" id="paymentError">يرجى اختيار طريقة الدفع أولاً (إنستاباي أو فودافون كاش).</span>
+                  <span class="field-error" id="paymentError">يرجى اختيار طريقة الدفع أولاً.</span>
 
                   <!-- Dynamic Payment Box (Hidden by default) -->
                   <div class="payment-details-box" id="paymentDetailsBox" aria-live="polite">
@@ -672,7 +680,7 @@
                 </button>
               </div>
               <p class="form-privacy">
-                عند الضغط على تأكيد الطلب تُفتح محادثة واتساب تلقائياً ببيانات طلبكِ لإرسالها مباشرة مع صورة الإيصال.
+                عند الضغط على تأكيد الطلب تُفتح محادثة واتساب تلقائياً ببيانات طلبكِ لإرسالها مباشرة.
               </p>
             </form>
 
@@ -684,11 +692,11 @@
                 </svg>
               </div>
               <h3 class="confirm-title">تم تجهيز طلبكِ بنجاح</h3>
-              <p class="confirm-sub">
+              <p class="confirm-sub" id="confirmSub">
                 شكراً لاختياركِ ميزان. تم فتح واتساب لإرسال تفاصيل طلبكِ تلقائياً، وإذا لم يُفتح اضغطي الزر بالأسفل.
               </p>
 
-              <p class="confirm-receipt-reminder">
+              <p class="confirm-receipt-reminder" id="confirmReceiptReminder">
                 خطوة أخيرة: يرجى إرفاق صورة إيصال التحويل داخل محادثة واتساب التي فُتحت الآن لتأكيد حجز المقاس واللون.
               </p>
 
