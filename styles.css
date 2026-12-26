@@ -1160,6 +1160,11 @@ a {
   border-bottom: 1px solid rgba(250, 248, 244, 0.12);
 }
 
+.order-summary-card .caption-dot {
+  border-color: rgba(250, 248, 244, 0.7);
+  box-shadow: 0 0 0 1px rgba(182, 146, 78, 0.45);
+}
+
 .summary-details li {
   display: flex;
   align-items: center;
