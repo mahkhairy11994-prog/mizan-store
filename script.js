@@ -6,6 +6,22 @@
   // Store WhatsApp number in international format (no + or leading zero)
   const WHATSAPP_NUMBER = "966564699187";
 
+  // Manual transfer payment details (update these placeholders with real account details)
+  const PAYMENT_METHODS = {
+    instapay: {
+      label: "إنستاباي (InstaPay)",
+      fieldTitle: "عنوان الدفع",
+      value: "@user instapay",
+      copyText: "نسخ العنوان"
+    },
+    vodafone: {
+      label: "فودافون كاش (Vodafone Cash)",
+      fieldTitle: "رقم المحفظة",
+      value: "0000055555",
+      copyText: "نسخ الرقم"
+    }
+  };
+
   const COLOR_DATA = {
     ivory: {
       name: "عاجي",
@@ -33,7 +49,8 @@
   let state = {
     color: "ivory",
     size: "M",
-    unit: "cm"
+    unit: "cm",
+    payment: ""
   };
 
   // Elements
@@ -260,6 +277,84 @@
     return str.replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
   }
 
+  // Payment Method Elements & Logic
+  const paymentDetailsBox = document.getElementById("paymentDetailsBox");
+  const paymentFieldTitle = document.getElementById("paymentFieldTitle");
+  const paymentAccountValue = document.getElementById("paymentAccountValue");
+  const copyPaymentBtn = document.getElementById("copyPaymentBtn");
+  const paymentError = document.getElementById("paymentError");
+  const formPaymentGroup = document.getElementById("formPaymentGroup");
+  let copyResetTimer = null;
+
+  function setPaymentMethod(methodKey) {
+    if (!PAYMENT_METHODS[methodKey]) return;
+    state.payment = methodKey;
+    const info = PAYMENT_METHODS[methodKey];
+
+    document.querySelectorAll("#formPaymentGroup .payment-card").forEach((card) => {
+      const active = card.dataset.payment === methodKey;
+      card.classList.toggle("active", active);
+      const input = card.querySelector("input");
+      if (input) input.checked = active;
+    });
+
+    paymentFieldTitle.textContent = info.fieldTitle;
+    paymentAccountValue.textContent = info.value;
+    copyPaymentBtn.textContent = info.copyText;
+    copyPaymentBtn.classList.remove("copied");
+    if (copyResetTimer) {
+      clearTimeout(copyResetTimer);
+      copyResetTimer = null;
+    }
+
+    paymentError.classList.remove("visible");
+    paymentDetailsBox.classList.add("is-open");
+  }
+
+  document.querySelectorAll("#formPaymentGroup .payment-card").forEach((card) => {
+    card.addEventListener("click", () => setPaymentMethod(card.dataset.payment));
+  });
+
+  function copyTextToClipboard(text, onDone) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(onDone).catch(() => {
+        fallbackCopy(text, onDone);
+      });
+    } else {
+      fallbackCopy(text, onDone);
+    }
+  }
+
+  function fallbackCopy(text, onDone) {
+    const temp = document.createElement("textarea");
+    temp.value = text;
+    temp.setAttribute("readonly", "");
+    temp.style.position = "fixed";
+    temp.style.opacity = "0";
+    document.body.appendChild(temp);
+    temp.select();
+    try {
+      document.execCommand("copy");
+      onDone();
+    } finally {
+      document.body.removeChild(temp);
+    }
+  }
+
+  copyPaymentBtn.addEventListener("click", () => {
+    const info = PAYMENT_METHODS[state.payment];
+    if (!info) return;
+    copyTextToClipboard(info.value, () => {
+      copyPaymentBtn.textContent = "تم النسخ ✓";
+      copyPaymentBtn.classList.add("copied");
+      if (copyResetTimer) clearTimeout(copyResetTimer);
+      copyResetTimer = setTimeout(() => {
+        copyPaymentBtn.textContent = info.copyText;
+        copyPaymentBtn.classList.remove("copied");
+      }, 2000);
+    });
+  });
+
   orderForm.addEventListener("submit", (e) => {
     e.preventDefault();
 
@@ -280,6 +375,7 @@
     const phoneInvalid = phoneDigits.length < 9 || phoneDigits.length > 15;
     const cityInvalid = !citySelectVal;
     const otherCityInvalid = isOtherCity && finalCity.length < 2;
+    const paymentInvalid = !state.payment || !PAYMENT_METHODS[state.payment];
 
     setFieldError(nameInput, nameError, nameInvalid);
     setFieldError(phoneInput, phoneError, phoneInvalid);
@@ -287,8 +383,12 @@
     if (isOtherCity) {
       setFieldError(otherCityInput, otherCityError, otherCityInvalid);
     }
+    paymentError.classList.toggle("visible", paymentInvalid);
 
-    if (nameInvalid || phoneInvalid || cityInvalid || otherCityInvalid) {
+    if (nameInvalid || phoneInvalid || cityInvalid || otherCityInvalid || paymentInvalid) {
+      if (paymentInvalid && !nameInvalid && !phoneInvalid && !cityInvalid && !otherCityInvalid) {
+        formPaymentGroup.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
       return;
     }
 
@@ -298,13 +398,17 @@
     orderRefCode.textContent = ref;
 
     const colorName = COLOR_DATA[state.color].name;
+    const paymentLabel = PAYMENT_METHODS[state.payment].label;
+    const phoneDisplay = phoneInput.value.trim();
+
     confirmSummaryList.innerHTML = "";
     const rows = [
       ["الاسم", nameVal],
-      ["رقم الموبايل", phoneInput.value.trim()],
+      ["رقم الموبايل", phoneDisplay],
       ["المدينة", finalCity],
       ["اللون", colorName],
       ["المقاس", state.size],
+      ["طريقة الدفع", paymentLabel],
       ["الإجمالي", "890 ر.س (شامل الشحن)"]
     ];
 
@@ -323,7 +427,6 @@
     });
 
     const whatsappFallbackBtn = document.getElementById("whatsappFallbackBtn");
-    const phoneDisplay = phoneInput.value.trim();
     const messageLines = [
       "مرحباً ميزان، أرغب في تأكيد طلبي:",
       `رقم الطلب: ${ref}`,
@@ -333,7 +436,10 @@
       `المدينة: ${finalCity}`,
       `اللون: ${colorName}`,
       `المقاس: ${state.size}`,
-      "الإجمالي: 890 ر.س (شامل الشحن)"
+      `طريقة الدفع: ${paymentLabel}`,
+      "الإجمالي: 890 ر.س (شامل الشحن)",
+      "",
+      "(مرفق صورة إيصال التحويل لتأكيد الطلب)"
     ];
     const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
       messageLines.join("\n")
@@ -354,18 +460,24 @@
   // Copy reference code
   copyRefBtn.addEventListener("click", () => {
     const code = orderRefCode.textContent.trim();
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(code).then(() => {
-        copyRefBtn.textContent = "تم النسخ ✓";
-        setTimeout(() => (copyRefBtn.textContent = "نسخ"), 1800);
-      });
-    }
+    copyTextToClipboard(code, () => {
+      copyRefBtn.textContent = "تم النسخ ✓";
+      setTimeout(() => (copyRefBtn.textContent = "نسخ"), 1800);
+    });
   });
 
   // Submit another order
   newOrderBtn.addEventListener("click", () => {
     orderForm.reset();
     otherCityWrap.style.display = "none";
+    state.payment = "";
+    document.querySelectorAll("#formPaymentGroup .payment-card").forEach((card) => {
+      card.classList.remove("active");
+      const input = card.querySelector("input");
+      if (input) input.checked = false;
+    });
+    paymentDetailsBox.classList.remove("is-open");
+    paymentError.classList.remove("visible");
     setColor(state.color);
     setSize(state.size);
     orderConfirmation.classList.remove("visible");

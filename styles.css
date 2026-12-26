@@ -1366,6 +1366,201 @@ a {
   color: var(--ivory);
 }
 
+/* Payment Method Radio Cards */
+.form-payment-group {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.payment-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  cursor: pointer;
+  transition: border-color 0.22s ease, background-color 0.22s ease,
+    box-shadow 0.22s ease, transform 0.22s var(--ease);
+}
+
+.payment-card input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.payment-card:hover {
+  border-color: var(--navy-soft);
+  transform: translateY(-1px);
+}
+
+.payment-card.active {
+  border-color: var(--gold);
+  background-color: var(--ivory-soft);
+  box-shadow: 0 0 0 1px var(--gold);
+}
+
+.payment-radio-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: border-color 0.2s ease;
+}
+
+.payment-radio-dot::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--gold);
+  transform: scale(0);
+  transition: transform 0.2s var(--ease);
+}
+
+.payment-card.active .payment-radio-dot {
+  border-color: var(--gold);
+}
+
+.payment-card.active .payment-radio-dot::after {
+  transform: scale(1);
+}
+
+.payment-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: right;
+}
+
+.payment-card-title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 1.3;
+}
+
+.payment-card-sub {
+  font-size: 0.78rem;
+  color: var(--ink-subtle);
+}
+
+/* Dynamic Payment Details Box (Hidden by default, smooth reveal) */
+.payment-details-box {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateY(-6px);
+  margin-top: 0;
+  transition: max-height 0.38s var(--ease), opacity 0.32s ease,
+    transform 0.32s var(--ease), margin-top 0.32s ease;
+}
+
+.payment-details-box.is-open {
+  max-height: 320px;
+  opacity: 1;
+  transform: translateY(0);
+  margin-top: 12px;
+}
+
+.payment-details-inner {
+  background: var(--ivory-soft);
+  border: 1px solid var(--border-gold);
+  border-right: 3px solid var(--gold);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+}
+
+.payment-account-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-light);
+  margin-bottom: 12px;
+}
+
+.payment-account-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.payment-account-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.payment-account-value {
+  font-family: monospace;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--navy);
+  direction: ltr;
+  text-align: right;
+  letter-spacing: 0.02em;
+}
+
+.copy-payment-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--navy);
+  background: var(--navy);
+  color: var(--ivory);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+}
+
+.copy-payment-btn:hover {
+  background: var(--navy-mid);
+  border-color: var(--gold);
+}
+
+.copy-payment-btn.copied {
+  background: var(--success);
+  border-color: var(--success);
+  color: var(--white);
+}
+
+.payment-alert {
+  font-size: 0.84rem;
+  color: var(--navy);
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* Confirmation Receipt Reminder */
+.confirm-receipt-reminder {
+  background: rgba(182, 146, 78, 0.14);
+  border: 1px solid var(--border-gold);
+  border-right: 3px solid var(--gold);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 1.7;
+  text-align: right;
+}
+
 .submit-wrap {
   margin-top: 24px;
 }
@@ -1639,7 +1834,8 @@ a {
     grid-template-columns: 1fr;
   }
 
-  .form-swatch-group {
+  .form-swatch-group,
+  .form-payment-group {
     grid-template-columns: 1fr;
   }
 }

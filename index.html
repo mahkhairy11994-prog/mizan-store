@@ -507,7 +507,7 @@
             </div>
 
             <p class="summary-note">
-              يمكنكِ الدفع عند الاستلام أو عبر التحويل البنكي بعد تواصل فريقنا معكِ لتأكيد الطلب.
+              يتم تأكيد الحجز عبر التحويل اليدوي (إنستاباي أو فودافون كاش) وإرفاق صورة الإيصال في واتساب.
               نضمن لكِ استبدال المقاس مجاناً خلال 14 يوماً.
             </p>
           </aside>
@@ -622,6 +622,48 @@
                     </label>
                   </div>
                 </div>
+
+                <!-- Payment Method (InstaPay / Vodafone Cash) -->
+                <div class="form-field full-width">
+                  <label id="paymentMethodLabel">طريقة الدفع <span class="req-star">*</span></label>
+                  <div class="form-payment-group" id="formPaymentGroup" role="radiogroup" aria-labelledby="paymentMethodLabel">
+                    <label class="payment-card" data-payment="instapay">
+                      <input type="radio" name="paymentMethod" value="instapay" />
+                      <span class="payment-radio-dot" aria-hidden="true"></span>
+                      <span class="payment-card-text">
+                        <span class="payment-card-title">إنستاباي (InstaPay)</span>
+                        <span class="payment-card-sub">تحويل فوري عبر عنوان الدفع</span>
+                      </span>
+                    </label>
+                    <label class="payment-card" data-payment="vodafone">
+                      <input type="radio" name="paymentMethod" value="vodafone" />
+                      <span class="payment-radio-dot" aria-hidden="true"></span>
+                      <span class="payment-card-text">
+                        <span class="payment-card-title">فودافون كاش (Vodafone Cash)</span>
+                        <span class="payment-card-sub">تحويل عبر المحفظة الإلكترونية</span>
+                      </span>
+                    </label>
+                  </div>
+                  <span class="field-error" id="paymentError">يرجى اختيار طريقة الدفع أولاً (إنستاباي أو فودافون كاش).</span>
+
+                  <!-- Dynamic Payment Box (Hidden by default) -->
+                  <div class="payment-details-box" id="paymentDetailsBox" aria-live="polite">
+                    <div class="payment-details-inner">
+                      <div class="payment-account-row">
+                        <div class="payment-account-meta">
+                          <span class="payment-account-label" id="paymentFieldTitle">عنوان الدفع</span>
+                          <span class="payment-account-value" id="paymentAccountValue">@user instapay</span>
+                        </div>
+                        <button type="button" class="copy-payment-btn" id="copyPaymentBtn">
+                          نسخ العنوان
+                        </button>
+                      </div>
+                      <p class="payment-alert">
+                        يرجى تحويل إجمالي المبلغ وتصوير إيصال التحويل لإرفاقه في واتساب لتأكيد حجز قطعتك فوراً.
+                      </p>
+                    </div>
+                  </div>
+                </div>
               </div>
 
               <div class="submit-wrap">
@@ -630,7 +672,7 @@
                 </button>
               </div>
               <p class="form-privacy">
-                عند الضغط على تأكيد الطلب تُفتح محادثة واتساب تلقائياً ببيانات طلبكِ لإرسالها مباشرة.
+                عند الضغط على تأكيد الطلب تُفتح محادثة واتساب تلقائياً ببيانات طلبكِ لإرسالها مباشرة مع صورة الإيصال.
               </p>
             </form>
 
@@ -644,6 +686,10 @@
               <h3 class="confirm-title">تم تجهيز طلبكِ بنجاح</h3>
               <p class="confirm-sub">
                 شكراً لاختياركِ ميزان. تم فتح واتساب لإرسال تفاصيل طلبكِ تلقائياً، وإذا لم يُفتح اضغطي الزر بالأسفل.
+              </p>
+
+              <p class="confirm-receipt-reminder">
+                خطوة أخيرة: يرجى إرفاق صورة إيصال التحويل داخل محادثة واتساب التي فُتحت الآن لتأكيد حجز المقاس واللون.
               </p>
 
               <div class="order-ref-box">
