@@ -3,8 +3,8 @@
    ========================================================================== */
 
 (() => {
-  // Replace with the store's actual WhatsApp number (country code + number, no + or spaces)
-  const WHATSAPP_NUMBER = "2010XXXXXXXX";
+  // Store WhatsApp number in international format (no + or leading zero)
+  const WHATSAPP_NUMBER = "966564699187";
 
   const COLOR_DATA = {
     ivory: {
